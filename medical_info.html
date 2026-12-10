@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Information</title>
+    <link rel="stylesheet" href="medical_styles.css">
+</head>
+<body>
+
+    <h1 class="heading">Medical Information</h1>
+
+    <label for="patientType">Select Patient Type:</label>
+    <select id="patientType" onchange="togglePatientForm()">
+        <option value="outpatient">Out-Patient</option>
+        <option value="inpatient">In-Patient</option>
+    </select>
+
+    <!-- Out-Patient Form -->
+    <div id="outpatient-form" class="patient-form">
+        <h2>Out-Patient Information</h2>
+        <div class="entry-row">
+            <label>Hospital Name:</label>
+            <input type="text" id="out-hospital name" required>
+        </div>
+        <div class="entry-row">
+            <label>Name:</label>
+            <input type="text" id="out-name" required>
+        </div>
+        <div class="entry-row">
+            <label>Aadhaar:</label>
+            <input type="text" id="out-aadhaar" pattern="\d{12}" required>
+        </div>
+        <div class="entry-row">
+            <label>UHID:</label>
+            <input type="text" id="out-uhid" required>
+        </div>
+        <div class="entry-row">
+            <label>Appointment Date & Time:</label>
+            <input type="datetime-local" id="out-appt" required>
+        </div>
+        <div class="entry-row">
+            <label>Chief Concerns:</label>
+            <input type="text" id="out-concerns" required>
+        </div>
+        <div class="entry-row">
+            <label>Diagnosis:</label>
+            <select id="out-diagnosis" required>
+                <option value="">-- Select Diagnosis --</option>
+                <optgroup label="Cardiovascular Diseases">
+                    <option value="Hypertension">Hypertension (High Blood Pressure)</option>
+                    <option value="CAD">Coronary Artery Disease (CAD)</option>
+                    <option value="Heart Failure">Heart Failure</option>
+                    <option value="Arrhythmias">Arrhythmias (Irregular Heartbeat)</option>
+                    <option value="Myocardial Infarction">Myocardial Infarction (Heart Attack)</option>
+                    <option value="Stroke">Stroke</option>
+                    <option value="Peripheral Artery Disease">Peripheral Artery Disease (PAD)</option>
+                    <option value="Atherosclerosis">Atherosclerosis</option>
+                </optgroup>
+                <optgroup label="Respiratory Diseases">
+                    <option value="Asthma">Asthma</option>
+                    <option value="COPD">Chronic Obstructive Pulmonary Disease (COPD)</option>
+                    <option value="Pneumonia">Pneumonia</option>
+                    <option value="Tuberculosis">Tuberculosis (TB)</option>
+                    <option value="Lung Cancer">Lung Cancer</option>
+                    <option value="Pulmonary Embolism">Pulmonary Embolism</option>
+                    <option value="Bronchitis">Bronchitis</option>
+                    <option value="Sleep Apnea">Sleep Apnea</option>
+                </optgroup>
+                <optgroup label="Gastrointestinal Diseases">
+                    <option value="GERD">Gastroesophageal Reflux Disease (GERD)</option>
+                    <option value="Peptic Ulcer">Peptic Ulcer Disease</option>
+                    <option value="IBS">Irritable Bowel Syndrome (IBS)</option>
+                    <option value="IBD">Inflammatory Bowel Disease (IBD)</option>
+                    <option value="Hepatitis">Hepatitis (A, B, C, D, E)</option>
+                    <option value="Cirrhosis">Cirrhosis</option>
+                    <option value="Gallstones">Gallstones</option>
+                    <option value="Pancreatitis">Pancreatitis</option>
+                </optgroup>
+                <optgroup label="Neurological Disorders">
+                    <option value="Migraine">Migraine</option>
+                    <option value="Epilepsy">Epilepsy</option>
+                    <option value="Parkinson">Parkinson’s Disease</option>
+                    <option value="Alzheimer">Alzheimer’s Disease</option>
+                    <option value="Multiple Sclerosis">Multiple Sclerosis (MS)</option>
+                    <option value="ALS">Amyotrophic Lateral Sclerosis (ALS)</option>
+                    <option value="Peripheral Neuropathy">Peripheral Neuropathy</option>
+                </optgroup>
+                <optgroup label="Mental Health Conditions">
+                    <option value="Depression">Major Depressive Disorder (MDD)</option>
+                    <option value="Bipolar">Bipolar Disorder</option>
+                    <option value="Anxiety">Generalized Anxiety Disorder (GAD)</option>
+                    <option value="OCD">Obsessive-Compulsive Disorder (OCD)</option>
+                    <option value="PTSD">Post-Traumatic Stress Disorder (PTSD)</option>
+                    <option value="Schizophrenia">Schizophrenia</option>
+                    <option value="ADHD">Attention-Deficit/Hyperactivity Disorder (ADHD)</option>
+                    <option value="Autism">Autism Spectrum Disorder (ASD)</option>
+                </optgroup>
+                <optgroup label="Other Common Conditions">
+                    <option value="Fever">Fever</option>
+                    <option value="Cold">Cold</option>
+                    <option value="Headache">Headache</option>
+                    <option value="Body Pain">Body Pain</option>
+                </optgroup>
+            </select>
+        </div>
+        
+        <div class="entry-row">
+            <label>Treatment Suggested:</label>
+            <input type="text" id="out-treatment" required>
+        </div>
+        <div class="entry-row">
+            <label>Medications Prescribed:</label>
+            <input type="text" id="out-meds" required>
+        </div>
+        <div class="entry-row">
+            <label>Review Date:</label>
+            <input type="date" id="out-review" required>
+        </div>
+        <button onclick="submitOutpatient()">Submit</button>
+    </div>
+
+    <!-- In-Patient Form -->
+    <div id="inpatient-form" class="patient-form" style="display:none;">
+        <h2>In-Patient Information</h2>
+        <div class="entry-row">
+            <label>Hospital Name:</label>
+            <input type="text" id="in-hospital name" required>
+        </div>
+        <div class="entry-row">
+            <label>Name:</label>
+            <input type="text" id="in-name" required>
+        </div>
+        <div class="entry-row">
+            <label>Aadhaar No:</label>
+            <input type="text" id="in-aadhaar" pattern="\d{12}" required>
+        </div>
+        <div class="entry-row">
+            <label>Doc Name:</label>
+            <input type="text" id="in-doc" required>
+        </div>
+        <div class="entry-row">
+            <label>Admission Date & Time:</label>
+            <input type="datetime-local" id="in-admit" required>
+        </div>
+        <div class="entry-row">
+            <label>Room No:</label>
+            <input type="text" id="in-room" required>
+        </div>
+        <div class="entry-row">
+            <label>Bed No:</label>
+            <input type="text" id="in-bed" required>
+        </div>
+        <div class="entry-row">
+            <label>Diagnosis:</label>
+            <select id="in-diagnosis" required>
+                <option value="">-- Select Diagnosis --</option>
+                <optgroup label="Cardiovascular Diseases">
+                    <option value="Hypertension">Hypertension (High Blood Pressure)</option>
+                    <option value="CAD">Coronary Artery Disease (CAD)</option>
+                    <option value="Heart Failure">Heart Failure</option>
+                    <option value="Arrhythmias">Arrhythmias (Irregular Heartbeat)</option>
+                    <option value="Myocardial Infarction">Myocardial Infarction (Heart Attack)</option>
+                    <option value="Stroke">Stroke</option>
+                    <option value="Peripheral Artery Disease">Peripheral Artery Disease (PAD)</option>
+                    <option value="Atherosclerosis">Atherosclerosis</option>
+                </optgroup>
+                <optgroup label="Respiratory Diseases">
+                    <option value="Asthma">Asthma</option>
+                    <option value="COPD">Chronic Obstructive Pulmonary Disease (COPD)</option>
+                    <option value="Pneumonia">Pneumonia</option>
+                    <option value="Tuberculosis">Tuberculosis (TB)</option>
+                    <option value="Lung Cancer">Lung Cancer</option>
+                    <option value="Pulmonary Embolism">Pulmonary Embolism</option>
+                    <option value="Bronchitis">Bronchitis</option>
+                    <option value="Sleep Apnea">Sleep Apnea</option>
+                </optgroup>
+                <optgroup label="Gastrointestinal Diseases">
+                    <option value="GERD">Gastroesophageal Reflux Disease (GERD)</option>
+                    <option value="Peptic Ulcer">Peptic Ulcer Disease</option>
+                    <option value="IBS">Irritable Bowel Syndrome (IBS)</option>
+                    <option value="IBD">Inflammatory Bowel Disease (IBD)</option>
+                    <option value="Hepatitis">Hepatitis (A, B, C, D, E)</option>
+                    <option value="Cirrhosis">Cirrhosis</option>
+                    <option value="Gallstones">Gallstones</option>
+                    <option value="Pancreatitis">Pancreatitis</option>
+                </optgroup>
+                <optgroup label="Neurological Disorders">
+                    <option value="Migraine">Migraine</option>
+                    <option value="Epilepsy">Epilepsy</option>
+                    <option value="Parkinson">Parkinson’s Disease</option>
+                    <option value="Alzheimer">Alzheimer’s Disease</option>
+                    <option value="Multiple Sclerosis">Multiple Sclerosis (MS)</option>
+                    <option value="ALS">Amyotrophic Lateral Sclerosis (ALS)</option>
+                    <option value="Peripheral Neuropathy">Peripheral Neuropathy</option>
+                </optgroup>
+                <optgroup label="Mental Health Conditions">
+                    <option value="Depression">Major Depressive Disorder (MDD)</option>
+                    <option value="Bipolar">Bipolar Disorder</option>
+                    <option value="Anxiety">Generalized Anxiety Disorder (GAD)</option>
+                    <option value="OCD">Obsessive-Compulsive Disorder (OCD)</option>
+                    <option value="PTSD">Post-Traumatic Stress Disorder (PTSD)</option>
+                    <option value="Schizophrenia">Schizophrenia</option>
+                    <option value="ADHD">Attention-Deficit/Hyperactivity Disorder (ADHD)</option>
+                    <option value="Autism">Autism Spectrum Disorder (ASD)</option>
+                </optgroup>
+                <optgroup label="Other Common Conditions">
+                    <option value="Fever">Fever</option>
+                    <option value="Cold">Cold</option>
+                    <option value="Headache">Headache</option>
+                    <option value="Body Pain">Body Pain</option>
+                </optgroup>
+            </select>
+        </div>
+        
+        <div class="entry-row">
+            <label>Treatment:</label>
+            <input type="text" id="in-treatment" required>
+        </div>
+        <div class="entry-row">
+            <label>Surgery Required?</label>
+            <select id="surgery-required" onchange="toggleSurgeryDetails()">
+                <option value="no">No</option>
+                <option value="yes">Yes</option>
+            </select>
+        </div>
+        <div class="entry-row" id="surgery-details" style="display:none;">
+            <label>Surgery Details:</label>
+            <input type="text" id="in-surgery">
+        </div>
+        <div class="entry-row">
+            <label>Medications:</label>
+            <input type="text" id="in-meds" required>
+        </div>
+        <div class="entry-row">
+            <label>Review Date:</label>
+            <input type="date" id="in-review" required>
+        </div>
+        <div class="entry-row">
+            <label>Discharge Date & Time:</label>
+            <input type="datetime-local" id="in-discharge" required>
+        </div>
+        <button onclick="submitInpatient()">Submit</button>
+    </div>
+
+    <script src="medical_script.js"></script>
+</body>
+</html>

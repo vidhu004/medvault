@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Information</title>
+    <link rel="stylesheet" href="patient.css">
+</head>
+<body>
+    <h1 class="heading">Patient Registration Form</h1>
+    
+    <div class="patient-form">
+        <form id="patientForm">
+            <div class="entry-row">
+                <label for="name">Name:</label>
+                <input type="text" id="name" placeholder="Enter full name" required>
+            </div>
+            
+            <div class="entry-row">
+                <label for="aadhaar">Aadhaar No:</label>
+                <input type="text" id="aadhaar" placeholder="12-digit Aadhaar No" required>
+            </div>
+
+            <div class="entry-row">
+                <label for="contact">Contact:</label>
+                <input type="text" id="contact" placeholder="10-digit Contact No" required>
+            </div>
+
+            <div class="entry-row">
+                <label for="bloodGroup">Blood Group:</label>
+                <select id="bloodGroup" required>
+                    <option value="">Select Blood Group</option>
+                    <option value="A+">A+</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B-">B-</option>
+                    <option value="O+">O+</option>
+                    <option value="O-">O-</option>
+                    <option value="AB+">AB+</option>
+                    <option value="AB-">AB-</option>
+                </select>
+            </div>
+
+            <div class="entry-row">
+                <label for="age">Age:</label>
+                <input type="number" id="age" placeholder="Enter Age" required>
+            </div>
+
+            <div class="entry-row">
+                <label for="sex">Sex:</label>
+                <select id="sex" required>
+                    <option value="">Select Sex</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="entry-row">
+                <label for="uhid">UHID:</label>
+                <input type="text" id="uhid" placeholder="Enter UHID (Alphanumeric)" required>
+            </div>
+
+            <div class="entry-row">
+                <label for="dateTime">Date & Time:</label>
+                <input type="datetime-local" id="dateTime" required>
+            </div>
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+
+    <script src="patient_info.js"></script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+/* General Page Styling */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: #ffffff;
+    text-align: center;
+    padding: 20px;
+    margin: 0;
+}
+
+/* Heading */
+.heading {
+    font-size: 30px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* Patient Type Dropdown */
+label {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+select {
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    font-size: 16px;
+    background: rgba(87, 40, 40, 0.288);
+    color: black;
+    outline: none;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+select:hover {
+    background: rgba(116, 57, 57, 0.411);
+}
+
+/* Diagnosis Dropdown Styling */
+.entry-row select#out-diagnosis,
+.entry-row select#in-diagnosis {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    outline: none;
+    transition: 0.3s ease;
+    cursor: pointer;
+    appearance: none; /* Hides default dropdown arrow */
+}
+
+/* Custom dropdown arrow */
+.entry-row select#out-diagnosis::after,
+.entry-row select#in-diagnosis::after {
+    content: "▼";
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: white;
+    pointer-events: none;
+}
+
+/* Dropdown hover effect */
+.entry-row select#out-diagnosis:hover,
+.entry-row select#in-diagnosis:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* Dropdown expanded options */
+.entry-row select#out-diagnosis option,
+.entry-row select#in-diagnosis option {
+    background: white;
+    color: black;
+    padding: 10px;
+    font-size: 14px;
+}
+
+/* Optgroup Label Styling (Ensuring it is Visible) */
+.entry-row select#out-diagnosis optgroup,
+.entry-row select#in-diagnosis optgroup {
+    font-weight: bold;
+    font-size: 16px;
+    color: #1e3c72; /* Dark blue to stand out */
+    background: #f1f1f1; /* Light gray for better visibility */
+    padding: 8px;
+}
+
+/* Ensure dropdown is visible on selection */
+.entry-row select#out-diagnosis:focus,
+.entry-row select#in-diagnosis:focus {
+    background: rgba(255, 255, 255, 0.4);
+}
+
+
+/* Glassmorphism Form Containers */
+.patient-form {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 25px;
+    border-radius: 15px;
+    width: 80%;
+    max-width: 500px;
+    margin: 20px auto;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 25px rgba(5, 5, 5, 0.3);
+    text-align: left;
+}
+
+/* Row Styling */
+.entry-row {
+    display: flex;
+    flex-direction: column;
+    margin: 10px 0;
+    padding: 5px;
+}
+
+/* Labels */
+.entry-row label {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+/* Input Fields */
+.entry-row input,
+.entry-row select {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    outline: none;
+    transition: 0.3s ease;
+}
+
+.entry-row input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.entry-row input:focus,
+.entry-row select:focus {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* Surgery Details */
+#surgery-details {
+    display: none;
+}
+
+/* Submit Button */
+button {
+    margin-top: 20px;
+    padding: 12px 20px;
+    width: 100%;
+    background: #27ae60;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    background: #1e8449;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .patient-form {
+        width: 90%;
+    }
+
+    .heading {
+        font-size: 24px;
+    }
+}

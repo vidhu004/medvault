@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <link rel="stylesheet" href="styles.css">
+    
+</head>
+<body>
+    <h1 class="heading"> ABC HOSPITAL</h1>
+    <div class="login-container">
+        <div class="avatar">
+            <img src="C:\Users\Dell\Desktop\hospital login\user icon.png" alt="User Icon">
+        </div>
+        <div class="login-box">
+            <div class="input-group">
+                <span class="icon">👤</span>
+                <input type="text" id="username" placeholder="Email ID" required>
+            </div><br>
+            <div class="input-group">
+                <span class="icon">🔒</span>
+                <input type="password" id="password" placeholder="Password" required>
+            </div><br>
+            <div class="options">
+                <label><input type="checkbox" id="remember-me"> Remember me</label>
+                <a href="#">Forgot Password?</a>
+            </div><br>
+            <button class="login-btn" onclick="validateLogin()">LOGIN</button>
+        </div>
+    </div>
+
+    <script src="script.js" defer></script>
+</body>
+</html>

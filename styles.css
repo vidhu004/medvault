@@ -1,0 +1,137 @@
+.heading {
+    position: absolute;
+    top: 50px;  /* Adjust distance from top */
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 32px;
+    font-weight: bold;
+    color: #ffffff; /* White font color without background */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3); /* Optional shadow for better visibility */
+    margin: 0;
+}
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #654ea3, #eaafc8);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+}
+/* Background styling */
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #654ea3, #eaafc8);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+}
+
+/* Login container styling */
+.login-container {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    backdrop-filter: blur(10px);
+    max-width: 400px;
+    width: 100%;
+    position: relative;
+}
+
+/* User icon styling */
+.avatar {
+    width: 100px;
+    height: 100px;
+    background: #0d2d50;
+    border-radius: 50%;
+    margin: -60px auto 20px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.avatar img {
+    width: 200px;
+}
+
+/* Input field styling */
+.input-group {
+    position: relative;
+    width: "100px";
+    margin-bottom: 20px;
+}
+
+.input-group input {
+    width: 60%;
+    padding: 15px 50px;
+    border: none;
+    border-radius: 30px;
+    background: rgba(0, 0, 0, 0.1);
+    color: black;
+    font-size: 16px;
+    outline: none;
+}
+
+.input-group .icon {
+    position: absolute;
+    left: 50px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    color: black;
+}
+
+/* Remember me and forgot password styling */
+.options {
+    display: flex;
+    justify-content: space-between;
+    color: #fff;
+    font-size: 14px;
+}
+
+.options a {
+    color: #f7b731;
+    text-decoration: none;
+}
+
+.options a:hover {
+    text-decoration: underline;
+}
+
+/* Login button styling */
+.login-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 30px;
+    background: #0d2d50;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.login-btn:hover {
+    background: #09213a;
+}
+
+/* Responsive design */
+@media (max-width: 480px) {
+    .login-container {
+        padding: 30px;
+    }
+
+    .avatar {
+        width: 80px;
+        height: 80px;
+    }
+
+    .avatar img {
+        width: 50px;
+    }
+}
